@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>WKWebView Video Autoplay Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    video {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+<video
+  src="http://www.w3school.com.cn/i/movie.mp4"
+  autoplay
+  muted
+  loop
+  playsinline
+  webkit-playsinline
+  preload="auto"
+></video>
+
+<script>
+  const video = document.querySelector('video');
+
+  // 兜底：部分 iOS 需要 JS 再触发一次
+  document.addEventListener('DOMContentLoaded', () => {
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise) {
+      playPromise.catch(err => {
+        console.log('Autoplay failed:', err);
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
